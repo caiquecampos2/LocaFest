@@ -1,0 +1,337 @@
+/* ===== DETALHES DO SALÃO ===== */
+.details-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Layout principal: 1 coluna para galeria, 1 coluna para conteúdo */
+    gap: 40px;
+    align-items: start;
+}
+
+/* Galeria de imagens - AGORA COM DUAS POR COLUNA */
+.details-images { 
+    grid-column: 1; /* Ocupa a primeira coluna do grid do details-container */
+    display: grid;
+    /* Configuração para DUAS COLUNAS */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px; /* Espaço entre as imagens */
+}
+
+.image-item { 
+    border: 2px solid #8ca686; 
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer; /* Indica que é clicável */
+}
+
+.image-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.image-item img {
+    width: 100%;
+    /* Altura ajustada para o formato horizontal (deitada) */
+    height: 200px; 
+    object-fit: cover; 
+    display: block;
+}
+
+/* Conteúdo dos detalhes - MANTIDO */
+.details-content {
+    grid-column: 2; /* Ocupa a segunda coluna do grid do details-container */
+    background: #FFFDED;
+    border: 2px solid #8ca686;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.details-content h1 {
+    color: #387559;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.details-content h2 {
+    color: #8ca686;
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+/* Informações principais */
+.details-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.details-info p {
+    font-size: 16px;
+    color: #555;
+    background: #f4f4e4;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.details-info p strong {
+    color: #387559;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Estilo para o status de disponibilidade */
+.status-disponivel {
+    color: #28a745; /* Verde */
+    font-weight: bold;
+}
+
+.status-indisponivel {
+    color: #dc3545; /* Vermelho */
+    font-weight: bold;
+}
+
+
+/* Descrição e Contato */
+.description, .contact-info, .prices {
+    background: #f4f4e4;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid #387559;
+}
+
+.description h2, .contact-info h2, .prices h2 {
+    color: #387559;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.contact-info p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.prices .price-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.prices .price-item:last-child {
+    border-bottom: none;
+}
+
+.prices .price-item span {
+    font-size: 16px;
+    color: #555;
+}
+
+.prices .price-item .value {
+    font-weight: bold;
+    color: #387559;
+}
+
+/* Ações */
+.action-buttons { 
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    justify-content: flex-end; 
+}
+
+.btn-back, .btn-alugar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-back {
+    background-color: #f4f4e4;
+    color: #387559;
+    border: 2px solid #387559;
+}
+
+.btn-back:hover {
+    background-color: #e0e0d0;
+    transform: translateY(-2px);
+}
+
+.btn-alugar {
+    background-color: #387559;
+    color: #FFFDED;
+    box-shadow: 0 4px #2c5a43;
+}
+
+.btn-alugar:hover {
+    background-color: #2c5a43;
+    transform: translateY(-2px);
+}
+
+.btn-alugar:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px #2c5a43;
+}
+
+.btn-alugar i {
+    margin-right: 8px;
+}
+
+.btn-owner-info {
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    background-color: #ffc107; 
+    color: #333;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: default;
+}
+
+.btn-owner-info i {
+    margin-right: 8px;
+}
+
+/* ===== MODAL / LIGHTBOX PARA IMAGENS (NOVO) ===== */
+
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed; /* Fixado na tela */
+    z-index: 1000; /* Fica acima de todo o resto */
+    padding-top: 60px; /* Espaço do topo */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%;
+    overflow: auto; /* Permite scroll se necessário */
+    background-color: rgba(0,0,0,0.9); /* Fundo preto semi-transparente */
+}
+
+/* Conteúdo do Modal (Imagem) */
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    
+    /* Animação para aparecer */
+    -webkit-animation-name: zoom;
+    -webkit-animation-duration: 0.6s;
+    animation-name: zoom;
+    animation-duration: 0.6s;
+}
+
+/* Botão de Fechar */
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+    color: #8ca686;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Animação */
+@-webkit-keyframes zoom {
+    from {-webkit-transform:scale(0.8)} 
+    to {-webkit-transform:scale(1)}
+}
+
+@keyframes zoom {
+    from {transform:scale(0.8)} 
+    to {transform:scale(1)}
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .details-container {
+        grid-template-columns: 1fr; 
+    }
+
+    .details-images, .details-content { 
+        grid-column: auto; 
+    }
+
+    /* Manter layout de 2 colunas para telas médias */
+    .details-images {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    
+    /* Ajuste de altura para a proporção deitada no mobile/tablet */
+    .image-item img {
+        height: 150px; 
+    }
+
+    .action-buttons { 
+        flex-direction: column;
+        justify-content: flex-start; 
+    }
+    
+    .btn-back, .btn-alugar, .btn-owner-info {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .modal-content {
+        width: 95%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .details-content {
+        padding: 15px;
+    }
+    
+    /* Mudar para 1 coluna em telas muito pequenas (Smartphones) */
+    .details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .details-content h1 {
+        font-size: 24px;
+    }
+    
+    .details-info p {
+        font-size: 14px;
+    }
+    
+    .description, .contact-info, .prices {
+        padding: 15px;
+    }
+
+    .image-item img {
+        height: 200px; /* Mantém a altura horizontal em 1 coluna */
+    }
+}

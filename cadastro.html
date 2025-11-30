@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>LocaFest - Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        /* CSS Básico para o Termo */
+        .term-box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        /* Estilo para a mensagem de erro/sucesso do JS */
+        #status-message {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: none; /* Escondido por padrão */
+        }
+    </style>
+</head>
+
+<body>
+     <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+    <header>
+        <div class="container-header">
+            <img src="logo.png" class="logo" alt="Locafest">
+            <nav>
+                <a href="index.php" class="h">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="login-container">
+        <div class="login-box">
+            <h1>Cadastro</h1>
+            <div id="status-message"></div>
+            <form id="cadastro-form" action="cadastro.php" method="post">
+                <div class="form-group">
+                    <label for="nome">Nome completo:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="data_nascimento">Data de Nascimento:</label>
+                    <input type="date" id="data_nascimento" name="data_nascimento" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefone">Telefone (apenas números):</label>
+                    <input type="text" id="telefone" name="telefone" required>
+                </div>
+                <div class="form-group">
+                    <label for="cpf">CPF (apenas números):</label>
+                    <input type="text" id="cpf" name="cpf" required>
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" name="senha" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmar_senha">Confirmar Senha:</label>
+                    <input type="password" id="confirmar_senha" name="confirmar_senha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="proprietario">É proprietário de espaço para eventos?</label>
+                    <select id="proprietario" name="proprietario" required>
+                        <option value="NAO">NÃO</option>
+                        <option value="SIM">SIM</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="termo-proprietario-container" style="display: none;">
+                    <div class="term-box">
+                        <p><strong>Termo de Taxa Mensal de Anúncio:</strong> Ao se cadastrar como proprietário, você
+                            concorda com a cobrança de uma taxa mensal de R$79,90 por anúncio ativo, a ser debitada no 5º
+                            dia útil de cada mês. Este valor será usado para promover seus anúncios na plataforma.
+                        </p>
+                    </div>
+                    <label>
+                        <input type="checkbox" id="aceitar_termo_cadastro" name="aceitar_termo" value="on">
+                        Eu li e aceito o termo de taxa mensal de anúncio para proprietários.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login">Cadastrar</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="rodape">
+            <span>E-mail: suporte@locafest.com.br</span>
+            <span>© 2025 LocaFest Todos os direitos reservados.</span>
+            <span>WhatsApp: (14) 99999-9999</span>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectProprietario = document.getElementById('proprietario');
+            const termoContainer = document.getElementById('termo-proprietario-container');
+            const termoCheckbox = document.getElementById('aceitar_termo_cadastro');
+
+            function toggleTermoCadastro() {
+                // Se o valor selecionado for 'SIM'
+                if (selectProprietario.value === 'SIM') {
+                    termoContainer.style.display = 'block';
+                    termoCheckbox.setAttribute('required', 'required'); // Torna obrigatório
+                } else {
+                    // Se o valor selecionado for 'NÃO'
+                    termoContainer.style.display = 'none';
+                    termoCheckbox.removeAttribute('required'); // Remove a obrigatoriedade
+                    termoCheckbox.checked = false; // Desmarca
+                }
+            }
+
+            // Executa a função na carga da página e no evento de mudança
+            toggleTermoCadastro(); 
+            selectProprietario.addEventListener('change', toggleTermoCadastro);
+        });
+    </script>
+    <script src="cadastro.js"></script>
+</body>
+</html>

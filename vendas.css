@@ -1,0 +1,167 @@
+/* =========================================
+   ESTILO DA PÁGINA DE VENDAS (PROPRIETÁRIO)
+   ========================================= */
+
+/* 1. Container Principal */
+.reservas-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff; /* Fundo branco para leitura limpa */
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* Sombra suave */
+}
+
+/* Título */
+.reservas-container h1 {
+    color: #387559; /* Verde da marca */
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #E5E3D4;
+    padding-bottom: 15px;
+}
+
+.reservas-container p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* 2. Card da Reserva (Diferenciado para o Dono) */
+.reservation-card.card-dono {
+    background: #fcfcfc;
+    border: 1px solid #e0e0e0;
+    border-left: 6px solid #387559 !important; /* Borda DOURADA para indicar Proprietário */
+    border-radius: 8px;
+    margin-bottom: 25px;
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reservation-card.card-dono:hover {
+    transform: translateY(-3px); /* Leve flutuação ao passar o mouse */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* 3. Cabeçalho do Card (Nome do Salão e Status) */
+.header-reserva {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.header-reserva h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Badge de Status */
+.status-badge {
+    background-color: #387559;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 4. Corpo da Reserva */
+.reserva-body p {
+    margin: 8px 0;
+    font-size: 1rem;
+    color: #444;
+}
+
+.reserva-body strong {
+    color: #387559;
+}
+
+/* 5. Caixa de Informações do Cliente (Destaque) */
+.cliente-info {
+    background-color: #fff8e1; /* Fundo amarelinho bem suave */
+    border: 1px solid #ffe082; /* Borda dourada suave */
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.cliente-info h4 {
+    margin-top: 0;
+    color: #387559; /* Título Dourado */
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+    padding-bottom: 5px;
+}
+
+.cliente-info p {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 5px 0;
+}
+
+/* 6. Botão de WhatsApp */
+.cliente-info a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 15px;
+    background-color: #25D366; /* Verde Oficial do WhatsApp */
+    color: white !important;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    box-shadow: 0 2px 5px rgba(37, 211, 102, 0.3);
+}
+
+.cliente-info a:hover {
+    background-color: #128C7E; /* Verde mais escuro ao passar o mouse */
+    transform: scale(1.02);
+}
+
+.cliente-info i {
+    margin-right: 5px;
+    font-size: 1.1rem;
+}
+
+/* 7. Botão Confirmar (Ação) */
+.btn-login.btn-confirmar {
+    background-color: #387559;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.btn-login.btn-confirmar:hover {
+    background-color: #2a5a43;
+}
+
+/* 8. Estado Vazio (Sem Reservas) */
+.no-reservations {
+    text-align: center;
+    padding: 40px;
+    background-color: #f9f9f9;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    color: #888;
+}
+
+.no-reservations h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #555;
+}
