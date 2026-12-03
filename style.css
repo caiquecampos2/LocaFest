@@ -439,6 +439,89 @@ main {
     text-align: center;
 }
 
+.github-demo {
+    width: min(1050px, 92%);
+    margin: 0 auto;
+    padding: 48px 0;
+}
+
+.demo-hero {
+    padding: clamp(32px, 7vw, 72px);
+    border-radius: 14px;
+    background: var(--bege);
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+}
+
+.demo-eyebrow {
+    color: var(--verde);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.demo-hero h1 {
+    max-width: 720px;
+    margin: 14px auto;
+    color: var(--verde-escuro);
+    font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+.demo-intro {
+    max-width: 650px;
+    margin: 0 auto 24px;
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.demo-about,
+.demo-features {
+    margin-top: 40px;
+}
+
+.demo-about h2,
+.demo-features h2 {
+    color: var(--verde);
+}
+
+.demo-about p {
+    max-width: 800px;
+    line-height: 1.8;
+}
+
+.demo-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.demo-feature {
+    padding: 22px;
+    border: 1px solid #d5dacd;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.demo-feature h3 {
+    margin-top: 0;
+    color: var(--verde);
+}
+
+.demo-feature p {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+.demo-notice {
+    margin-top: 30px;
+    padding: 16px 20px;
+    border-left: 4px solid var(--verde);
+    border-radius: 6px;
+    background: var(--bege-escuro);
+    line-height: 1.6;
+}
+
 .menu-overlay {
     position: fixed;
     z-index: 19;
@@ -481,7 +564,8 @@ footer {
     }
 
     .form-row,
-    .filters-grid {
+    .filters-grid,
+    .demo-feature-grid {
         grid-template-columns: 1fr;
         gap: 0;
     }
