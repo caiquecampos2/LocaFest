@@ -1,6 +1,6 @@
 .reserva-container {
-    max-width: 1200px;
-    margin: 20px auto;
+    width: min(var(--largura-conteudo), 94%);
+    margin: 32px auto;
     padding: 20px;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -18,7 +18,7 @@
 /* --- FORMULÁRIO DE RESERVA --- */
 .reserva-form {
     background: white;
-    padding: 25px;
+    padding: var(--espacamento-padrao);
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     border: 1px solid #ddd;
@@ -38,10 +38,11 @@
 .form-group input,
 .form-group select {
     width: 100%;
-    padding: 12px;
+    min-height: var(--altura-controle);
+    padding: 10px 12px;
     border: 2px solid #ddd;
     border-radius: 5px;
-    font-size: 16px;
+    font-size: var(--texto-base);
     transition: border-color 0.3s;
 }
 
@@ -79,10 +80,11 @@
 .btn-reservar {
     background: #4CAF50;
     color: white;
-    padding: 15px 30px;
+    min-height: var(--altura-controle);
+    padding: 10px 24px;
     border: none;
     border-radius: 5px;
-    font-size: 18px;
+    font-size: var(--texto-base);
     cursor: pointer;
     width: 100%;
     transition: background 0.3s;
@@ -170,7 +172,8 @@
 .btn-voltar {
     background: #4CAF50;
     color: white;
-    padding: 12px 30px;
+    min-height: var(--altura-controle);
+    padding: 10px 24px;
     text-decoration: none;
     border-radius: 5px;
     display: inline-block;
@@ -185,22 +188,21 @@
 }
 
  .details-container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 40px auto;
+            width: min(var(--largura-conteudo), 94%);
+            margin: 32px auto;
             display: flex;
             flex-wrap: wrap;
             gap: 30px;
         }
         .salao-details, .reservation-box {
             background-color: #f4f4e4;
-            padding: 25px;
+            padding: var(--espacamento-padrao);
             border-radius: 15px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
         .salao-details {
             flex: 2;
-            min-width: 400px;
+            min-width: min(400px, 100%);
         }
         .salao-details h1 {
             color: #387559;
@@ -221,7 +223,7 @@
         }
         .reservation-box {
             flex: 1;
-            min-width: 300px;
+            min-width: min(300px, 100%);
             max-height: fit-content;
         }
         
@@ -238,7 +240,8 @@
         .reservation-box input[type="text"], 
         .reservation-box select {
             width: 100%;
-            padding: 10px;
+            min-height: var(--altura-controle);
+            padding: 10px 12px;
             border: 1px solid #ccc;
             border-radius: 5px;
         }

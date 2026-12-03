@@ -1,11 +1,11 @@
 /* ===== DETALHES DO SALÃO ===== */
 .details-container {
-    max-width: 1200px;
-    margin: 40px auto;
+    width: min(var(--largura-conteudo), 94%);
+    margin: 32px auto;
     padding: 0 20px;
     display: grid;
     grid-template-columns: 1fr 1fr; /* Layout principal: 1 coluna para galeria, 1 coluna para conteúdo */
-    gap: 40px;
+    gap: var(--espacamento-padrao);
     align-items: start;
 }
 
@@ -46,19 +46,19 @@
     background: #FFFDED;
     border: 2px solid #8ca686;
     border-radius: 20px;
-    padding: 30px;
+    padding: var(--espacamento-padrao);
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
 .details-content h1 {
     color: #387559;
-    font-size: 32px;
+    font-size: var(--titulo-pagina);
     margin-bottom: 10px;
 }
 
 .details-content h2 {
     color: #8ca686;
-    font-size: 20px;
+    font-size: var(--titulo-secao);
     margin-bottom: 20px;
     font-weight: normal;
 }
@@ -74,7 +74,7 @@
 }
 
 .details-info p {
-    font-size: 16px;
+    font-size: var(--texto-base);
     color: #555;
     background: #f4f4e4;
     padding: 10px 15px;
@@ -113,7 +113,7 @@
 .description h2, .contact-info h2, .prices h2 {
     color: #387559;
     margin-bottom: 15px;
-    font-size: 22px;
+    font-size: var(--titulo-secao);
 }
 
 .contact-info p {
@@ -156,14 +156,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 25px;
+    min-height: var(--altura-controle);
+    padding: 10px 20px;
     border-radius: 8px;
     font-weight: bold;
     text-decoration: none;
     transition: background-color 0.3s ease, transform 0.1s ease;
     border: none;
     cursor: pointer;
-    font-size: 16px;
+    font-size: var(--texto-base);
 }
 
 .btn-back {
@@ -200,12 +201,13 @@
 .btn-owner-info {
     display: flex;
     align-items: center;
-    padding: 12px 25px;
+    min-height: var(--altura-controle);
+    padding: 10px 20px;
     background-color: #ffc107; 
     color: #333;
     border-radius: 8px;
     font-weight: bold;
-    font-size: 16px;
+    font-size: var(--texto-base);
     cursor: default;
 }
 
@@ -320,11 +322,11 @@
     }
 
     .details-content h1 {
-        font-size: 24px;
+        font-size: var(--titulo-secao);
     }
     
     .details-info p {
-        font-size: 14px;
+        font-size: var(--texto-base);
     }
     
     .description, .contact-info, .prices {

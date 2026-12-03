@@ -270,6 +270,7 @@ if (isset($_GET['id'])) {
             <a href="procura.php">Estou Procurando</a>
             <?php if(isset($_SESSION['usuario']) && $_SESSION['usuario']['proprietario'] == 1): ?>
                 <a href="anuncio.php">Quero Anunciar</a>
+                <a href="reservas_recebidas.php">Vendas</a>
             <?php endif; ?>
         </nav>
         <div id="auth-buttons">

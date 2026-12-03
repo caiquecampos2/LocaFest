@@ -2,10 +2,9 @@
 
 /* 1. Contêiner Principal da Listagem */
 .reservas-container {
-    width: 90%;
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 20px;
+    width: min(var(--largura-conteudo), 94%);
+    margin: 32px auto;
+    padding: var(--espacamento-padrao);
     border: 1px solid #8ca686;
     background: #E5E3D4; /* Fundo suave para destaque */
     border-radius: 10px;
@@ -16,8 +15,8 @@
 .reservas-container h1 {
     color: #387559; /* Cor principal da sua marca */
     text-align: center;
-    margin-bottom: 30px;
-    font-size: 2.5em;
+    margin-bottom: var(--espacamento-padrao);
+    font-size: var(--titulo-pagina);
     border-bottom: 3px solid #E5E3D4;
     padding-bottom: 10px;
 }
@@ -44,6 +43,10 @@ a{
 
 /* 6. Status da Reserva (Cores de Destaque) */
 .reservation-status {
+    min-height: var(--altura-controle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-weight: bold;
     padding: 8px 15px;
     border-radius: 5px;
@@ -82,7 +85,8 @@ a{
     font-weight: bold;
     transition: background-color 0.3s;
     text-align: center;
-    font-size: 0.9em;
+    font-size: var(--texto-base);
+    min-height: var(--altura-controle);
 }
 
 .btn-cancelar:hover {
@@ -97,7 +101,7 @@ a{
 /* 9. Mensagem de Sem Reservas */
 .no-reservations {
     text-align: center;
-    padding: 50px;
+    padding: 40px;
     background: #E5E3D4;
     border-radius: 8px;
     color: #555;
@@ -130,9 +134,9 @@ a{
 /* 11. Responsividade */
 @media (max-width: 600px) {
     .reservas-container {
-        width: 95%;
-        margin: 20px auto;
-        padding: 15px;
+        width: 94%;
+        margin: 24px auto;
+        padding: 18px;
     }
     
     .reservation-card {

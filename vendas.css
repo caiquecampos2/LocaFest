@@ -4,9 +4,9 @@
 
 /* 1. Container Principal */
 .reservas-container {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 30px;
+    width: min(var(--largura-conteudo), 94%);
+    margin: 32px auto;
+    padding: var(--espacamento-padrao);
     background-color: #fff; /* Fundo branco para leitura limpa */
     border-radius: 10px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* Sombra suave */
@@ -16,7 +16,7 @@
 .reservas-container h1 {
     color: #387559; /* Verde da marca */
     text-align: center;
-    font-size: 2rem;
+    font-size: var(--titulo-pagina);
     margin-bottom: 10px;
     border-bottom: 2px solid #E5E3D4;
     padding-bottom: 15px;
@@ -34,7 +34,7 @@
     border: 1px solid #e0e0e0;
     border-left: 6px solid #387559 !important; /* Borda DOURADA para indicar Proprietário */
     border-radius: 8px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     padding: 20px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -57,7 +57,7 @@
 .header-reserva h3 {
     margin: 0;
     color: #333;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -78,7 +78,7 @@
 /* 4. Corpo da Reserva */
 .reserva-body p {
     margin: 8px 0;
-    font-size: 1rem;
+    font-size: var(--texto-base);
     color: #444;
 }
 
@@ -112,7 +112,9 @@
 
 /* 6. Botão de WhatsApp */
 .cliente-info a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-controle);
     margin-top: 8px;
     padding: 8px 15px;
     background-color: #25D366; /* Verde Oficial do WhatsApp */
@@ -138,6 +140,7 @@
 .btn-login.btn-confirmar {
     background-color: #387559;
     color: white;
+    min-height: var(--altura-controle);
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
@@ -161,7 +164,7 @@
 }
 
 .no-reservations h2 {
-    font-size: 1.5rem;
+    font-size: var(--titulo-secao);
     margin-bottom: 10px;
     color: #555;
 }

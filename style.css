@@ -9,6 +9,12 @@
     --bege: #fffdf0;
     --bege-escuro: #e5e3d4;
     --texto: #333;
+    --largura-conteudo: 1200px;
+    --titulo-pagina: clamp(1.75rem, 2.5vw, 2rem);
+    --titulo-secao: 1.5rem;
+    --texto-base: 1rem;
+    --altura-controle: 44px;
+    --espacamento-padrao: 24px;
 }
 
 body {
@@ -19,6 +25,18 @@ body {
     background: #f7f7f1;
     color: var(--texto);
     font-family: Arial, Helvetica, sans-serif;
+    font-size: var(--texto-base);
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: var(--titulo-pagina);
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: var(--titulo-secao);
+    line-height: 1.3;
 }
 
 header {
@@ -29,13 +47,13 @@ header {
 }
 
 .container-header {
-    width: min(1200px, 94%);
+    width: min(var(--largura-conteudo), 94%);
     min-height: 76px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: var(--espacamento-padrao);
 }
 
 .logo {
@@ -77,6 +95,11 @@ header {
     cursor: pointer;
 }
 
+#menu-icon i {
+    font-size: 30px;
+    line-height: 1;
+}
+
 .login-btn,
 .btn-login,
 .btn-cadastrar,
@@ -86,7 +109,7 @@ header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
+    min-height: var(--altura-controle);
     padding: 10px 18px;
     border: 0;
     border-radius: 6px;
@@ -119,8 +142,8 @@ header {
     height: 100vh;
     overflow-y: auto;
     padding: 24px;
-    background: var(--verde-escuro);
-    color: #fff;
+    background: var(--bege);
+    color: var(--texto);
     box-shadow: -4px 0 16px rgba(0, 0, 0, .2);
     transform: translateX(110%);
     transition: transform .25s ease;
@@ -133,7 +156,7 @@ header {
 .menu-content h2,
 .menu-content .oi {
     margin-top: 0;
-    color: #fff;
+    color: var(--verde);
 }
 
 .user-info {
@@ -163,12 +186,16 @@ header {
     margin-top: 8px;
     padding: 11px;
     border-radius: 6px;
-    color: #fff;
+    color: var(--texto);
     text-decoration: none;
 }
 
 .menu-option:hover {
-    background: rgba(255, 255, 255, .14);
+    background: var(--bege-escuro);
+}
+
+.menu-option i {
+    color: var(--verde);
 }
 
 .menu-option img {
@@ -184,7 +211,7 @@ main {
 .login-container,
 .anuncio-container {
     width: min(900px, 94%);
-    margin: 38px auto;
+    margin: 32px auto;
 }
 
 .login-box,
@@ -232,7 +259,7 @@ main {
 .form-group select,
 .form-group textarea {
     width: 100%;
-    min-height: 42px;
+    min-height: var(--altura-controle);
     padding: 10px 12px;
     border: 1px solid #b9c3b6;
     border-radius: 6px;
@@ -337,8 +364,8 @@ main {
 }
 
 .quem-somos {
-    width: min(1100px, 92%);
-    margin: 50px auto;
+    width: min(var(--largura-conteudo), 94%);
+    margin: 32px auto;
 }
 
 .quem-somos .box {
@@ -361,7 +388,7 @@ main {
 }
 
 .search-container {
-    width: min(1200px, 94%);
+    width: min(var(--largura-conteudo), 94%);
     margin: 32px auto;
 }
 
@@ -386,8 +413,8 @@ main {
 
 .results-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: var(--espacamento-padrao);
 }
 
 .result-card {
@@ -440,7 +467,7 @@ main {
 }
 
 .github-demo {
-    width: min(1050px, 92%);
+    width: min(var(--largura-conteudo), 94%);
     margin: 0 auto;
     padding: 48px 0;
 }
@@ -536,7 +563,7 @@ footer {
 }
 
 .rodape {
-    width: min(1200px, 94%);
+    width: min(var(--largura-conteudo), 94%);
     min-height: 62px;
     margin: 0 auto;
     display: flex;
@@ -545,7 +572,7 @@ footer {
     flex-wrap: wrap;
     gap: 12px 24px;
     padding: 14px 0;
-    font-size: .9rem;
+    font-size: var(--texto-base);
 }
 
 @media (max-width: 700px) {

@@ -73,7 +73,7 @@ $reservas_recebidas = $result->fetch_all(MYSQLI_ASSOC);
             /* Cor de fundo igual ao header (Bege Escuro) */
             background-color: #E5E3D4; 
             border: 1px solid #dcdcdc;
-            padding: 30px;
+            padding: 24px;
             border-radius: 10px;
         }
 
@@ -132,7 +132,6 @@ $reservas_recebidas = $result->fetch_all(MYSQLI_ASSOC);
         </div>
     </header>
 
-    <div class="menu-overlay"></div>
     <aside id="side-menu">
         <div id="logged-in-menu">
             <div class="menu-content">

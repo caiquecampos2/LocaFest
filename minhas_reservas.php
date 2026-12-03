@@ -167,7 +167,7 @@ if (isset($_GET['status'])) {
                 </a>
                 <?php if ($proprietario == 1): ?>
                     <a href="reservas_recebidas.php" class="menu-option">
-                         <i class="fas fa-store" style="margin-right: 10px; color: #d8d8d8ff;"></i>
+                         <i class="fas fa-store"></i>
                         <span>Minhas Vendas</span>
                     </a>
                 <?php endif; ?>
