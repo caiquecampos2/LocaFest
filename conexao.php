@@ -1,5 +1,5 @@
 <?php
-$server = "localhost:3307";
+$server = "localhost:3306";
 $user = "root";
 $pass = "";
 $bd = "locafest";
@@ -11,4 +11,6 @@ $conn = new mysqli($server, $user, $pass, $bd);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
+
+$conn->set_charset("utf8mb4");
 ?>

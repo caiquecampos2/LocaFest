@@ -78,9 +78,9 @@ while ($row = $result_reservas->fetch_assoc()) {
 // ------------------------------------------------------------------
 $is_proprietario_do_imovel = ($cpf_logado === $cpf_proprietario);
 
-// Preços: Usamos os campos da tabela salão
-$preco_semana = $salao['preco_semana'] ?? 500.00; // Preço de Segunda a Quinta
-$preco_fim_semana = $salao['preco'] ?? 800.00;     // Preço de Sexta a Domingo/Feriados
+// No banco, `preco` é o valor de segunda a quinta e `preco_fim_semana` cobre os demais dias.
+$preco_semana = (float) $salao['preco'];
+$preco_fim_semana = (float) $salao['preco_fim_semana'];
 
 // Tratar mensagens de status da URL
 if (isset($_GET['erro'])) {

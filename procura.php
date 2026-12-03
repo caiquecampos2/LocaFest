@@ -13,15 +13,6 @@ function formatarTipoSalao($tipo) {
     return $formatacoes[$tipo] ?? ucwords(str_replace('-', ' ', $tipo));
 }
 
-// ------------------------------------------------------------------
-// VERIFICAÇÃO DE SESSÃO E VARIÁVEIS DO USUÁRIO
-// ------------------------------------------------------------------
-if (!isset($_SESSION['usuario'])) {
-    // Redireciona para a página de login
-    header("Location: login.html");
-    exit();
-}
-
 if (!isset($_SESSION['usuario'])) {
     $usuario_logado = false;
     $usuario_nome = '';

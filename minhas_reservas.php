@@ -36,32 +36,6 @@ $result = $stmt->get_result();
 $reservas = $result->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
-// CORREÇÃO: Função para calcular o preço total do período
-function calcularPrecoTotalReserva($data_inicio, $data_final, $preco_semana, $preco_fim_semana) {
-    $total = 0;
-    $data_atual = new DateTime($data_inicio);
-    $data_fim = new DateTime($data_final);
-    
-    // Adiciona 1 dia para incluir a data final no cálculo
-    $data_fim->modify('+1 day');
-    
-    while ($data_atual < $data_fim) {
-        $dia_semana = $data_atual->format('w'); // 0=Dom, 1=Seg... 6=Sáb
-        
-        if ($dia_semana >= 1 && $dia_semana <= 4) {
-            // Segunda a Quinta
-            $total += $preco_semana;
-        } else {
-            // Sexta, Sábado, Domingo
-            $total += $preco_fim_semana;
-        }
-        
-        $data_atual->modify('+1 day');
-    }
-    
-    return $total;
-}
-
 // CORREÇÃO: Função para contar dias da semana e fim de semana
 function contarDiasReserva($data_inicio, $data_final) {
     $dias_semana = 0;
@@ -232,13 +206,7 @@ if (isset($_GET['status'])) {
                     $data_inicio_formatada = date('d/m/Y', strtotime($reserva['data_reserva']));
                     $data_final_formatada = date('d/m/Y', strtotime($reserva['data_reserva_final']));
                     
-                    // CORREÇÃO: Calcular o preço total do período
-                    $preco_total = calcularPrecoTotalReserva(
-                        $reserva['data_reserva'], 
-                        $reserva['data_reserva_final'], 
-                        $reserva['preco'], 
-                        $reserva['preco_fim_semana']
-                    );
+                    $preco_total = (float) $reserva['preco_total'];
                     
                     // CORREÇÃO: Contar os dias
                     $dias_reserva = contarDiasReserva($reserva['data_reserva'], $reserva['data_reserva_final']);
