@@ -1,12 +1,6 @@
 <?php
 include 'conexao.php';
 session_start();
-// Inicia a sessão se ainda não estiver iniciada
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-include 'conexao.php';
 
 // 1. Verifica se é Proprietário
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['proprietario'] != 1) {

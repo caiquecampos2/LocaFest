@@ -1,0 +1,6 @@
+# Imagens enviadas pelos usuários; os arquivos fixos do projeto permanecem no Git.
+upload_*.jpg
+upload_*.jpeg
+upload_*.png
+upload_*.gif
+upload_*.webp

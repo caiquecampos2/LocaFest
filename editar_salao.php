@@ -42,6 +42,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         3 => $salao['imagem3'],
         4 => $salao['imagem4']
     ];
+    $imagens_antigas = [];
+    $imagens_novas = [];
     
     for ($i = 1; $i <= 4; $i++) {
         $field_name = 'imageUpload' . $i;
@@ -49,20 +51,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (isset($_FILES[$field_name]) && $_FILES[$field_name]['error'] == 0) {
             $file = $_FILES[$field_name];
             
-            $allowed_types = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-            
-            if (in_array($file['type'], $allowed_types) && $file['size'] <= 4 * 2048 * 2048) {
-               
-                if ($caminhos_imagens[$i] && file_exists($caminhos_imagens[$i])) {
-                    unlink($caminhos_imagens[$i]);
-                }
+            $tipo_imagem = mime_content_type($file['tmp_name']);
+            $tipos_permitidos = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/gif' => 'gif',
+                'image/webp' => 'webp'
+            ];
 
-                $file_extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-                $novo_nome = uniqid() . '_' . $i . '.' . $file_extension;
-                $caminho_destino = 'uploads/' . $novo_nome;
+            if (isset($tipos_permitidos[$tipo_imagem]) && $file['size'] <= 2 * 1024 * 1024) {
+                $imagem_anterior = $caminhos_imagens[$i]
+                    ? __DIR__ . DIRECTORY_SEPARATOR . basename($caminhos_imagens[$i])
+                    : null;
+
+                $novo_nome = 'upload_' . uniqid('', true) . '_' . $i . '.' . $tipos_permitidos[$tipo_imagem];
+                $caminho_destino = __DIR__ . DIRECTORY_SEPARATOR . $novo_nome;
                 
                 if (move_uploaded_file($file['tmp_name'], $caminho_destino)) {
-                    $caminhos_imagens[$i] = $caminho_destino;
+                    if ($imagem_anterior && is_file($imagem_anterior)) {
+                        $imagens_antigas[] = $imagem_anterior;
+                    }
+                    $caminhos_imagens[$i] = $novo_nome;
+                    $imagens_novas[] = $caminho_destino;
+                } else {
+                    error_log("Erro ao salvar imagem $i durante a edição do salão.");
                 }
             }
         }
@@ -92,8 +104,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     );
     
     if (mysqli_stmt_execute($stmt_update)) {
+        foreach ($imagens_antigas as $imagem_antiga) {
+            unlink($imagem_antiga);
+        }
         echo "<script>alert('Salão atualizado com sucesso!'); window.location.href = 'procura.php';</script>";
     } else {
+        foreach ($imagens_novas as $imagem_nova) {
+            unlink($imagem_nova);
+        }
         echo "<script>alert('Erro ao atualizar salão: " . mysqli_error($conn) . "');</script>";
     }
     

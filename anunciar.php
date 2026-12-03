@@ -27,54 +27,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     $disponibilidade = 1;
 
-    // Processa imagens - SALVANDO EM PASTA
+    // Salva as imagens na raiz do projeto, sem criar uma pasta de uploads.
     $caminhos_imagens = array_fill(1, 4, null);
-    
-    // Cria pasta de uploads se não existir
-    if (!file_exists('uploads')) {
-        mkdir('uploads', 0777, true);
-    }
+
+    $tipos_permitidos = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/gif' => 'gif',
+        'image/webp' => 'webp'
+    ];
     
     for ($i = 1; $i <= 4; $i++) {
         $field_name = 'imageUpload' . $i;
         
         if (isset($_FILES[$field_name]) && $_FILES[$field_name]['error'] == 0) {
             $file = $_FILES[$field_name];
-            
-            // Verifica se é uma imagem
-            $allowed_types = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-            $file_extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-            
-            if (in_array($file['type'], $allowed_types)) {
-                // Limita tamanho (2MB)
-                if ($file['size'] <= 4 * 2048 * 2048) {
-                    // Gera nome único para o arquivo
-                    $novo_nome = uniqid() . '_' . $i . '.' . $file_extension;
-                    $caminho_destino = 'uploads/' . $novo_nome;
-                    
-                    // Move o arquivo para a pasta de uploads
-                    if (move_uploaded_file($file['tmp_name'], $caminho_destino)) {
-                        $caminhos_imagens[$i] = $caminho_destino;
-                        error_log("✅ Imagem $i salva: " . $caminho_destino);
-                    } else {
-                        error_log("❌ Erro ao mover imagem $i");
-                    }
+
+            $tipo_imagem = mime_content_type($file['tmp_name']);
+            if (isset($tipos_permitidos[$tipo_imagem]) && $file['size'] <= 2 * 1024 * 1024) {
+                $novo_nome = 'upload_' . uniqid('', true) . '_' . $i . '.' . $tipos_permitidos[$tipo_imagem];
+                $caminho_destino = __DIR__ . DIRECTORY_SEPARATOR . $novo_nome;
+
+                if (move_uploaded_file($file['tmp_name'], $caminho_destino)) {
+                    $caminhos_imagens[$i] = $novo_nome;
                 } else {
-                    error_log("⚠️ Imagem $i muito grande: " . $file['size'] . " bytes");
+                    error_log("Erro ao salvar imagem $i.");
                 }
             } else {
-                error_log("❌ Tipo de imagem $i inválido: " . $file['type']);
+                error_log("Imagem $i inválida ou maior que 2 MB.");
             }
-        } else {
-            $error = $_FILES[$field_name]['error'] ?? 'N/A';
-            error_log("ℹ️ Imagem $i não enviada ou com erro: " . $error);
         }
-    }
-
-    // DEBUG: Verificar caminhos das imagens
-    error_log("📁 Caminhos das imagens:");
-    foreach($caminhos_imagens as $i => $caminho) {
-        error_log("Imagem $i: " . ($caminho ?? 'NULL'));
     }
 
     // Prepara a query
@@ -89,11 +71,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         die("Erro na preparação: " . $error);
     }
 
-    // CORREÇÃO: Tipo do bind_param CORRETO
     // s=string, i=integer, d=double
     $bind = mysqli_stmt_bind_param(
         $stmt,
-        "sssisssddsssss",  // 10 strings + 1 inteiro + 2 doubles = 13 parâmetros
+        "sssisssddissss",
         $cpf,              // s
         $tipo_salao,       // s
         $descricao,        // s
@@ -103,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $endereco,         // s
         $preco_semana,     // d
         $preco_fim_semana, // d
-        $disponibilidade,  // s (tinyint como string)
+        $disponibilidade,  // i
         $caminhos_imagens[1], // s
         $caminhos_imagens[2], // s
         $caminhos_imagens[3], // s

@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (is_null($mensagem_erro)) {
         
         $sql = "UPDATE usuario SET nome = ?, data_nascimento = ?, email = ?, telefone = ?, proprietario = ?";
-        $params = "sssii";
+        $params = "ssssi";
         $values = [&$nome, &$data_nascimento, &$email, &$telefone_form, &$proprietario_novo];
         
         // Se a senha foi preenchida, hash e adicione à atualização
@@ -287,12 +287,14 @@ if (isset($_GET['sucesso']) && $_GET['sucesso'] == 1) {
     const usuarioLogado = <?php echo $usuario_logado ? 'true' : 'false'; ?>;
     
     <?php if($usuario_logado): ?>
-    const userData = {
-        nome: '<?php echo addslashes($usuario_nome); ?>',
-        email: '<?php echo addslashes($usuario_email); ?>',
-        data_nascimento: '<?php echo addslashes($data_nascimento); ?>',
-        proprietario: <?php echo $proprietario; ?>
-    };
+    const userData = <?= json_encode([
+        'cpf' => $cpf_sessao,
+        'nome' => $usuario_nome,
+        'email' => $usuario_email,
+        'data_nascimento' => $data_nascimento,
+        'telefone' => $telefone,
+        'proprietario' => $proprietario
+    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
     localStorage.setItem('isLoggedIn', 'true');
     localStorage.setItem('userData', JSON.stringify(userData));
     <?php else: ?>

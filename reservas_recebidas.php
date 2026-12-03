@@ -62,7 +62,7 @@ $reservas_recebidas = $result->fetch_all(MYSQLI_ASSOC);
     <meta charset="UTF-8">
     <title>Gerenciar Vendas - LocaFest</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="reservas.css">
+    <link rel="stylesheet" href="vendas.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
     <style>
